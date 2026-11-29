@@ -8,6 +8,24 @@ Formato: una sección `## X.Y.Z (fecha)` por versión, la más nueva arriba; el 
 `MAGNAIR_VERSION` en `src/config.h` sin "MagnAir-". Dentro, viñetas agrupadas en **Módulo WiFi**,
 **Página** y **Apps** (solo los grupos que cambiaron).
 
+## 1.7.0 (2026-11-26)
+
+Para lo de la impresora hace falta el firmware mm2 del 2026.11.26 (el módulo anda igual con uno viejo, pero sin esas partes).
+
+**Módulo WiFi**
+- Conexión más estable: se apagó el ahorro de energía del WiFi del módulo (dormía entre paquetes y cortaba conexiones), y si se cae la red de la casa vuelve a pedir la conexión cada 15 segundos y avisa a `magnair.local`.
+- Subida de archivos: mientras entra un archivo, otros pedidos (otra app, la página, el widget) ya no se quedan colgados: reciben el estado con el avance o un aviso de "recibiendo un archivo". El corte por falta de datos pasó de 10 a 20 segundos.
+- El porcentaje de la impresión ya no se queda en 0 %: el módulo le pide a la impresora la posición real en el archivo (`M266`) y calcula el avance. Si la impresora tiene el firmware viejo sigue usando `M27`, que ahora también entiende `54%`, `54.3` y el texto `SD printing byte x/y`.
+- Subidas grandes: entre bloque y bloque el módulo cede el turno al Wi-Fi y al perro guardián del ESP8266 (antes, si la impresora contestaba rápido, podían pasar segundos sin atender el Wi-Fi). Cuando una subida falla, el error dice por qué y en qué momento (por ejemplo "la impresora dejó de recibir (a los 4210 de 12800 kB, bloque 4150)"), en la Consola y en la app.
+- Al terminar una impresión espera 6 segundos antes de pedirle las estadísticas a la impresora, para no sumarle trabajo justo cuando guarda y dibuja el resumen.
+- Ajustes → Módulo muestra la versión del firmware de la impresora (`FWmagna2 230 2026.11.26`) y por qué arrancó la última vez (`WATCHDOG`, `SOFTWARE`, `ENCENDIDO`…), para saber qué pasó si se reinicia.
+- La opción "Melodías" pasó a llamarse "Pitido" (el zumbador de la impresora es de un solo tono).
+
+**Apps**
+- Si se corta la conexión en medio de una subida, la app lo vuelve a intentar sola (hasta 2 veces). Antes un error raro dejaba la subida "en curso" para siempre y la app dejaba de consultar el estado, como si se hubiera desconectado.
+- Al subir un archivo, la app pregunta con qué nombre guardarlo: se puede achicar o cambiar lo de antes del punto, la extensión no se toca, y muestra cómo queda en la tarjeta (la impresora solo distingue las primeras 5 letras: dos archivos que empiezan igual se pisan) y cuántos de los 29 caracteres que admite el módulo se usan.
+- Las consultas que se cortan en el medio se repiten solas, no se reusan conexiones viejas y "sin conexión" aparece recién a la tercera falla seguida.
+
 ## 1.6.1 (2026-11-24)
 
 **Módulo WiFi**

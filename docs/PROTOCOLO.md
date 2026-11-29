@@ -39,7 +39,7 @@ De la placa al módulo:
 
 ## Consultas de estado
 
-Cada 2 segundos MagnAir manda `M991` (temperaturas) y `M997` (estado: `M997 IDLE/PRINTING/PAUSE`); imprimiendo, además `M27` (`M27 54` = %), `M992` (`M992 01:07:42`) y `M994` (`M994 nombre;tamaño`). Al principio, `M115` hasta saber el nombre de la placa. La placa contesta esos comandos directamente, sin pasar por la cola de G-code.
+Cada 2 segundos MagnAir manda `M991` (temperaturas) y `M997` (estado: `M997 IDLE/PRINTING/PAUSE`); imprimiendo, además `M27` (`M27 54` = %), `M992` (`M992 01:07:42`) y `M994` (`M994 nombre;tamaño`). Al principio, `M115` hasta saber el nombre de la placa. Con el firmware mm2 del 2026.11.26, imprimiendo se agrega `M266` (la impresora contesta `M266 P<%> B<bytes leídos>`, leído de la SD; el avance sale del mayor entre `P` y bytes/tamaño de `M994`) y desde que contesta se ignora `M27`, porque la pantalla MKS contesta en `M27` el % de la barra de su pantalla de impresión, que queda en 0 si la impresión empezó por WiFi. `M115` trae además `MAGNA_FW:<fecha>`. Junto con la hora el módulo manda `M265 V<versión del módulo>` (para "Acerca de") y la impresora contesta `MAGNA_RESET:<WATCHDOG|SOFTWARE|BROWNOUT|ENCENDIDO|PIN|OTRO>`, la causa del último reinicio de la placa. La placa contesta esos comandos directamente, sin pasar por la cola de G-code.
 
 `M20 L` (solo con la impresora libre) devuelve `Begin file list`, una línea por archivo (`CORTO.GCO 0 nombre largo`, `.DIR` para carpetas) y `End file list`.
 

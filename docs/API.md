@@ -23,7 +23,7 @@ Todo lo que hace la página pasa por esta API, así que una app (Android, Window
   "consola": 132,                     // número de la última línea de consola
   "red": {"nombre": "Casa", "ip": "192.168.1.42", "senal": -58, "casa": true, "propia": false, "equipo": "magnair.local"},
   "subida": {"activa": false, "nombre": "", "enviado": 0, "tamano": 0, "error": ""},
-  "memoria": 31544, "encendido": 3600, "reinicio": "Software/System restart", "flash": 4194304
+  "memoria": 31544, "encendido": 3600, "reinicio": "Software/System restart", "reinicio_placa": "WATCHDOG", "fw": "FWmagna2 230 2026.11.26", "flash": 4194304
 }
 ```
 

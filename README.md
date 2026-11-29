@@ -78,7 +78,7 @@ Los pasos para crear el bot están en la sección Telegram de las apps (o en Aju
 
 ## Pantalla de la impresora
 
-Con el firmware mm2 en la impresora, el módulo le pasa a la pantalla de la impresora la hora (la saca de internet), si Telegram está andando y algunas opciones: animaciones, melodías y que la pantalla quede siempre encendida mientras imprime. Desde acá también le podés mandar un mensaje que aparece en la pantalla, y hay un botón arriba para prenderla o apagarla.
+Con el firmware mm2 en la impresora, el módulo le pasa a la pantalla de la impresora la hora (la saca de internet), si Telegram está andando y algunas opciones: animaciones, pitido y que la pantalla quede siempre encendida mientras imprime. Desde acá también le podés mandar un mensaje que aparece en la pantalla, y hay un botón arriba para prenderla o apagarla.
 
 <p>
   <img src="capturas/pantalla-impresora-ajustes.jpg" width="49%" alt="Opciones de la pantalla">
