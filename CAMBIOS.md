@@ -8,6 +8,14 @@ Formato: una sección `## X.Y.Z (fecha)` por versión, la más nueva arriba; el 
 `MAGNAIR_VERSION` en `src/config.h` sin "MagnAir-". Dentro, viñetas agrupadas en **Módulo WiFi**,
 **Página** y **Apps** (solo los grupos que cambiaron).
 
+## 1.7.1 (2026-11-29)
+
+**Apps**
+- Arreglado: los archivos grandes no se podían subir desde la app (Windows y Android). Toda subida que tardaba más de unos 30 segundos se cortaba sola, más o menos a los 3 MB, y la impresora mostraba "error al recibir archivo". Era un tiempo de espera de la app mal puesto: ahora depende del tamaño del archivo, así que un archivo de 60 MB puede tardar lo que haga falta.
+- Si una subida se corta, la app espera 25 segundos antes de reintentar (la impresora ignora al módulo unos 10 segundos después de un error, y con 4 segundos el reintento fallaba siempre). Ya no reintenta cuando el módulo contesta con un motivo (por ejemplo "el módulo está recibiendo un archivo"): muestra ese motivo.
+
+El módulo no cambió: alcanza con instalar las apps nuevas (el `MksWifi.bin` 1.7.1 es igual al 1.7.0, salvo el número de versión).
+
 ## 1.7.0 (2026-11-26)
 
 Para lo de la impresora hace falta el firmware mm2 del 2026.11.26 (el módulo anda igual con uno viejo, pero sin esas partes).
@@ -17,6 +25,7 @@ Para lo de la impresora hace falta el firmware mm2 del 2026.11.26 (el módulo an
 - Subida de archivos: mientras entra un archivo, otros pedidos (otra app, la página, el widget) ya no se quedan colgados: reciben el estado con el avance o un aviso de "recibiendo un archivo". El corte por falta de datos pasó de 10 a 20 segundos.
 - El porcentaje de la impresión ya no se queda en 0 %: el módulo le pide a la impresora la posición real en el archivo (`M266`) y calcula el avance. Si la impresora tiene el firmware viejo sigue usando `M27`, que ahora también entiende `54%`, `54.3` y el texto `SD printing byte x/y`.
 - Subidas grandes: entre bloque y bloque el módulo cede el turno al Wi-Fi y al perro guardián del ESP8266 (antes, si la impresora contestaba rápido, podían pasar segundos sin atender el Wi-Fi). Cuando una subida falla, el error dice por qué y en qué momento (por ejemplo "la impresora dejó de recibir (a los 4210 de 12800 kB, bloque 4150)"), en la Consola y en la app.
+- Telegram: si la impresora contesta "libre" un instante en medio de una impresión, ya no cuenta como que terminó ni como un "empezó" nuevo (tiene que estar libre 15 segundos seguidos). Además, el aviso "Empezó" de un mismo archivo sale como mucho una vez cada 10 minutos.
 - Al terminar una impresión espera 6 segundos antes de pedirle las estadísticas a la impresora, para no sumarle trabajo justo cuando guarda y dibuja el resumen.
 - Ajustes → Módulo muestra la versión del firmware de la impresora (`FWmagna2 230 2026.11.26`) y por qué arrancó la última vez (`WATCHDOG`, `SOFTWARE`, `ENCENDIDO`…), para saber qué pasó si se reinicia.
 - La opción "Melodías" pasó a llamarse "Pitido" (el zumbador de la impresora es de un solo tono).
